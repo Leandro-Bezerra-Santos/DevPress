@@ -1,0 +1,50 @@
+<%- include('../../partials/header.ejs')%>
+
+<body>
+<%- include('../../partials/navbar.ejs')%>
+
+<div class="container mt-5">
+    <h1>Categories</h1>
+    
+    <a href="/admin/categories/new"><button type="button"  class="btn btn-outline-primary mb-3" data-mdb-ripple-init data-mdb-ripple-color="dark">Create Category</button></a>
+
+    <table class="table  align-middle mb-0 bg-white">
+        <thead class="table-dark">
+            <th>ID</th>
+            <th>TITLE</th>
+            <th>SLUG</th>
+            <th>ACTIONS</th>
+        </thead>
+        <tbody>
+            <% categories.forEach(category =>{%> 
+                <tr>
+                    <th><%= category.id%></th>
+                    <th><%= category.title%></th>
+                    <th><%= category.slug%></th>
+                    <th>
+                        <a href="/admin/categories/edit/<%= category.id %>" class="btn btn-outline-success" data-mdb-ripple-init data-mdb-ripple-color="dark">EDIT</a>
+
+                        <form action="/categories/delete" method="post" style="display: inline;" onsubmit="confirmationDelete(event, this)">
+                            <input type="hidden" name="id" value="<%= category.id %>">
+                            <button class="btn btn-outline-danger" data-mdb-ripple-init data-mdb-ripple-color="dark">DELETE</button>
+                        </form>
+                    </th>
+                </tr>
+            <%})%>
+        </tbody>
+    </table>
+</div>
+
+</body>
+<%- include('../../partials/footer.ejs')%>
+
+<script>
+    function confirmationDelete(event,form){
+        event.preventDefault();
+        const decision = confirm("sure");
+        
+        if(decision){
+            form.submit();
+        }
+    }
+</script>

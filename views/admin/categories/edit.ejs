@@ -1,0 +1,25 @@
+<%- include('../../partials/header.ejs')%>
+
+<body>
+<%- include('../../partials/navbar.ejs')%>
+
+    <div class="container mt-5">
+        <form method="post" action="/categories/update" >
+            <div class="card">
+                <div class="card-header">
+                    <h1>Edition registration</h1><br>
+                </div>
+                <div class="card-body">
+                    <div data-mdb-input-init class="form-outline mb-4">
+                        <input type="text" name="title" class="form-control" placeholder="Define the category title." value="<%= categories.title %>"/>
+
+                        <input type="hidden" name="id" value="<%= categories.id %>">
+                        <button data-mdb-ripple-init type="submit" class="btn btn-primary mt-3 btn-block mb-3">Atualizar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+
+<%- include('../../partials/footer.ejs')%>
